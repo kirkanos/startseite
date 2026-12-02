@@ -14,12 +14,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E%F0%9F%94%96%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="/static/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/static/app.css">
 <link rel="stylesheet" href="/static/themes.css">
 <title>{{.Title}}</title>
 </head>
 <body data-cols="{{.View.Columns}}" data-size="{{.View.CardSize}}" data-cards="{{.View.CardStyle}}" data-nsfw="{{.View.NSFWAttr}}">
 {{template "content" .}}
+<script src="/static/launcher.js"></script>
 <footer class="site-footer">
   <span>© 2026 <a href="https://www.kirkanos.net" target="_blank" rel="noopener">kirkanos</a></span>
   <a class="gh" href="https://github.com/kirkanos/startseite" target="_blank" rel="noopener" title="Quellcode auf GitHub" aria-label="GitHub">

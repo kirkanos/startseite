@@ -51,7 +51,8 @@ keine nativen Kompilier-Abhängigkeiten.
   wenn einzelne Links darin als öffentlich markiert sind
 - 🚪 **Login optional** — die Einstiegsseite `/` zeigt ohne Login die öffentlichen Links, nach dem Login das volle Dashboard
 - 🌍 **Deutsch / Englisch** — Umschalter „DE | EN" in der Kopfzeile; die Wahl wird im Cookie gemerkt
-- 🔎 Suche und Kategorie-Filter (clientseitig, ohne Reload)
+- 🔎 Suche und Kategorie-Filter (clientseitig, ohne Reload). Tastatur: `/`
+  springt in die Suche, Enter öffnet den markierten ersten Treffer, Esc leert sie
 - 💾 Daten (SQLite + Thumbnails) in einem **Host-Directory**, kein Docker-Volume
 
 ## Technik
@@ -95,6 +96,9 @@ die Suche kommen ebenfalls einmalig vom CDN und werden eine Woche lang
 wiederverwendet. Nur der Auswahldialog selbst zeigt seine Vorschaubilder direkt
 von der Quelle — 120 Symbole durch den eigenen Server zu schleusen wäre zu
 langsam. Emoji brauchen gar kein Netz, ihre Liste (`static/emoji.json`) steckt im Binary.
+
+Die Schrift (Atkinson Hyperlegible Next, SIL OFL 1.1) liegt ebenfalls in
+`static/` und wird lokal ausgeliefert — auch dafür braucht die Seite kein Netz.
 
 Alles, was ins Binary eingebettet wird, liegt in `static/` oder `templates/` —
 die Auslieferung auf den Zielhost (`.woodpecker/pipeline.yaml`) kopiert genau

@@ -3,3 +3,9 @@ Copyright 2026 kirkanos (https://www.kirkanos.net)
 
 This product is licensed under the Apache License, Version 2.0.
 See the LICENSE file for the full license text.
+
+This product bundles the font Atkinson Hyperlegible Next
+(static/atkinson-next-latin*.woff2, subset by Fontsource),
+Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors,
+licensed under the SIL Open Font License, Version 1.1.
+See licenses/OFL-Atkinson-Hyperlegible-Next.txt.

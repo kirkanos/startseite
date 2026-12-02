@@ -8,20 +8,17 @@
       Startseite
     </div>
     <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="{{.T "search_placeholder"}}" autocomplete="off">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="search" placeholder="{{.T "search_placeholder"}}" aria-label="{{.T "search_placeholder"}}" autocomplete="off" enterkeyhint="go">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
     </div>
-    <div class="spacer"></div>
-    <a class="btn ghost gh-link" href="https://github.com/kirkanos/startseite" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-    </a>
     <span class="lang" aria-label="Sprache / Language">
       <a href="/lang/de" class="{{if eq .Lang "de"}}on{{end}}">DE</a>
       <a href="/lang/en" class="{{if eq .Lang "en"}}on{{end}}">EN</a>
     </span>
-    <button class="btn primary" id="add-open">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-      {{.T "add_link"}}
+    <button class="btn primary" id="add-open" aria-label="{{.T "add_link"}}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="btn-label">{{.T "add_link"}}</span>
     </button>
     <form method="POST" action="/logout"><button class="btn ghost" type="submit">{{.T "log_out"}}</button></form>
   </div>
@@ -33,16 +30,19 @@
     {{range .Categories}}
       <button class="cat" data-cat="{{.ID}}" {{if .NSFW}}data-nsfw="1"{{end}}>{{template "icon" .IconView}}<span class="dot" style="background:{{.Color}}"></span>{{.Name}}{{if .NSFW}} <span class="nsfw-tag">{{$.T "nsfw_short"}}</span>{{end}} <span class="n">· {{index $.Counts .ID}}</span></button>
     {{end}}
-    <span class="cats-right">
+    <span class="cats-right" role="group">
       <button class="cat{{if .View.ShowNSFW}} active{{end}}" id="nsfw-toggle" title="{{.T "nsfw_hint"}}" aria-pressed="{{if .View.ShowNSFW}}true{{else}}false{{end}}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3l18 18"/></svg>
         <span id="nsfw-toggle-label">{{if .View.ShowNSFW}}{{.T "hide_nsfw"}}{{else}}{{.T "show_nsfw"}}{{end}}</span>
       </button>
-      <button class="cat" id="view-toggle" title="{{.T "view_options"}}">
+      <button class="cat" id="view-toggle" title="{{.T "view_options"}}" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
         <span id="view-toggle-label">{{.T "edit_view"}}</span>
       </button>
-      <button class="cat" id="manage-toggle">{{.T "manage_categories"}}</button>
+      <button class="cat" id="manage-toggle" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+        <span id="manage-toggle-label">{{.T "manage_categories"}}</span>
+      </button>
     </span>
   </nav>
 
@@ -151,7 +151,7 @@
       <div class="card" draggable="true" data-id="{{.ID}}" data-cat="{{.CategoryID}}" data-url="{{.URL}}" data-title="{{.Title}}" data-public="{{.Public}}" data-icon="{{.Link.Icon}}" data-search="{{lower .Title}} {{lower (host .URL)}}">
         <a class="card-link" title="{{.Title}}" href="{{.URL}}" target="_blank" rel="noopener noreferrer" draggable="false">
           <div class="thumb">
-            {{if .Public}}<span class="pub-badge" title="{{$.T "public_badge"}}">🌐</span>{{end}}
+            {{if .Public}}<span class="pub-badge" title="{{$.T "public_badge"}}" aria-label="{{$.T "public_badge"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg></span>{{end}}
             {{if .Thumbnail}}
               <img src="/thumbnails/{{.Thumbnail}}" alt="{{.Title}}" loading="lazy">
             {{else}}
@@ -163,7 +163,7 @@
           <div class="card-body">
             {{if not .Icon.Empty}}{{template "icon" .Icon}}{{else if .Favicon}}<img class="favicon" src="{{.Favicon}}" alt="" loading="lazy" data-ini="{{initials .Title}}">{{else}}<span class="favicon ph">{{initials .Title}}</span>{{end}}
             <div class="meta">
-              <div class="card-title">{{if .Public}}<span class="pub-badge-inline" title="{{$.T "public_badge"}}">🌐</span>{{end}}{{.Title}}</div>
+              <div class="card-title">{{if .Public}}<span class="pub-badge-inline" title="{{$.T "public_badge"}}" aria-label="{{$.T "public_badge"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg></span>{{end}}{{.Title}}</div>
               <div class="card-url mono">{{host .URL}}</div>
             </div>
           </div>
@@ -322,7 +322,9 @@
   const vp = document.getElementById('view-panel');
   mt.addEventListener('click', () => {
     mp.hidden = !mp.hidden;
-    mt.textContent = mp.hidden ? T.manage : T.done;
+    mt.classList.toggle('active', !mp.hidden);
+    mt.setAttribute('aria-expanded', String(!mp.hidden));
+    document.getElementById('manage-toggle-label').textContent = mp.hidden ? T.manage : T.done;
   });
 
   // ---------- Ansicht bearbeiten ----------
@@ -333,6 +335,7 @@
     document.body.classList.toggle('edit-mode', on);
     vt.classList.toggle('active', on);
     vp.hidden = !on;
+    vt.setAttribute('aria-expanded', String(on));
     vtLabel.textContent = on ? T.done : T.editView;
   });
 
@@ -594,10 +597,12 @@
   document.querySelectorAll('.card').forEach((card) => {
     card.addEventListener('dragstart', () => {
       dragging = card;
+      document.body.classList.add('is-dragging');
       requestAnimationFrame(() => card.classList.add('dragging'));
     });
     card.addEventListener('dragend', () => {
       card.classList.remove('dragging');
+      document.body.classList.remove('is-dragging');
       document.querySelectorAll('.grid.drag-over').forEach((g) => g.classList.remove('drag-over'));
       dragging = null;
       persistOrder();
