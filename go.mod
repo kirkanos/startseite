@@ -3,9 +3,9 @@ module startseite
 go 1.26.0
 
 require (
-	github.com/chromedp/chromedp v0.24.1
-	golang.org/x/crypto v0.59.0
-	modernc.org/sqlite v1.63.0
+	github.com/chromedp/chromedp v0.24.3
+	golang.org/x/crypto v0.60.0
+	modernc.org/sqlite v1.64.0
 )
 
 require (
